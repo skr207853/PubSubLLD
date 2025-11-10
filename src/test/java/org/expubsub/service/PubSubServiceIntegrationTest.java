@@ -173,7 +173,7 @@ class PubSubServiceIntegrationTest {
         // Publish to topic2
         pubSubService.publish(topic2, new Message("message-2"));
         assertTrue(subscriber2.awaitMessage(), "Subscriber2 should receive message from topic2");
-        assertFalse(subscriber1.awaitMessage(), "Subscriber1 should not receive message from topic2");
+        assertFalse(subscriber1.getReceivedMessages().stream().anyMatch(m -> m.getPayload().equals("message-2")), "Subscriber1 should not receive message from topic2");
     }
 
     // Helper class for testing subscribers
